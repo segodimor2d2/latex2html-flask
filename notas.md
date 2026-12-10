@@ -5,6 +5,7 @@ cd /home/segodimo/01latex/latex2html-flask/ | term
 e /home/segodimo/01latex/latex2html-flask/notas.md
 e /home/segodimo/01latex/latex2html-flask/README.md
 google-chrome-stable /home/segodimo/01latex/latex2html-flask/cvSebastianGonzalezFullStack.pdf
+pdflatex cvSebastianGonzalezFullStack.tex
 
 cd /home/segodimo/08latex/10analysisskills | term
 e /home/segodimo/08latex/10analysisskills/notes.md
