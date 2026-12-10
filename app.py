@@ -19,7 +19,7 @@ def convert_pdf_to_images():
         image.save(image_path, 'png')
 
 def compile_latex():
-    subprocess.call(['pdflatex', 'doctxt.tex'])
+    subprocess.call(['pdflatex', PDF_PATH])
 
 
 def refreshBrowser():
@@ -46,10 +46,11 @@ def serve_html():
 @app.route('/pdf')
 def serve_pdf():
     """Rota que serve o PDF gerado a partir do LaTeX."""
-    #return send_file('doctxt.pdf', as_attachment=True)
-    return send_file('doctxt.pdf', mimetype='application/pdf')
+    #return send_file(PDF_PATH, as_attachment=True)
+    return send_file(PDF_PATH, mimetype='application/pdf')
 
 if __name__ == '__main__':
+    port = int(os.environ.get('PORT', '5000'))
     # Configura o observador para monitorar alterações nos arquivos .tex
     event_handler = MyHandler()
     observer = Observer()
@@ -58,8 +59,7 @@ if __name__ == '__main__':
 
     try:
         # Inicia o servidor Flask
-        print("Servidor rodando em http://0.0.0.0:5000/")
-        app.run(host='0.0.0.0', port=5000, debug=True)
+        app.run(host='0.0.0.0', port=port, debug=True)
     except KeyboardInterrupt:
         observer.stop()
 
