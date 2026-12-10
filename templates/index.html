@@ -23,11 +23,11 @@
         //}
     </script>
 </head>
-<body onload="refreshPage()">
+<body>
     <!--<h1>Páginas do PDF como Imagens</h1>-->
     {% for image in images %}
     <div class="page">
-        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="PDF Page" width="100%">
+        <img src="{{ url_for('static', filename='images/' ~ image, v=version) }}" alt="PDF Page" width="100%">
     </div>
     {% endfor %}
     <!--<p>Esta página será atualizada automaticamente a cada 5 segundos.</p>-->
